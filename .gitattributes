@@ -1,0 +1,3 @@
+*.lnasm64 linguist-language=Assembly
+
+*.lnasm64 linguist-detectable=true
