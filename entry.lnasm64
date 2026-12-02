@@ -1,0 +1,13 @@
+extern main
+
+section .text
+global _start
+
+_start:
+    call main
+
+    mov edi, eax
+    mov eax, 60
+    syscall
+
+section .note.GNU-stack noalloc noexec nowrite progbits
