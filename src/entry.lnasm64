@@ -1,18 +1,23 @@
+global _start
 extern main
 
 section .text
-global _start
 
 _start:
+    mov rdi, [rsp]          ; argc
+    lea rsi, [rsp + 8]      ; argv
+
+    ; envp = argv + argc + 1
+    lea rdx, [rsi + rdi*8 + 8]
+
+    ; Align stack before calling C
+    and rsp, -16
+
     call main
 
-    mov edi, eax
-    mov eax, 60
+    ; Exit with main's return value
+    mov rdi, rax
+    mov rax, 60             ; SYS_exit
     syscall
 
 section .note.GNU-stack noalloc noexec nowrite progbits
-
-
-
-; Dont touch anything below
-;baseofa:QWxla3NhbmRlciBTYXBpZWhh
