@@ -7,9 +7,6 @@ _start:
     mov rdi, [rsp]          ; argc
     lea rsi, [rsp + 8]      ; argv
 
-    ; envp = argv + argc + 1
-    lea rdx, [rsi + rdi*8 + 8]
-
     ; Align stack before calling C
     and rsp, -16
 
