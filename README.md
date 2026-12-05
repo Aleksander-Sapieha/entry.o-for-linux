@@ -1,4 +1,4 @@
-### Warining: This only works on linux x86_64
+### Warning: This only works on linux x86_64
 
 # entry.o for linux
 A simple entry point, that can be used in languages like PyA or C
